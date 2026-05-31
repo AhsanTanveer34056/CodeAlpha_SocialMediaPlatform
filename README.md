@@ -136,7 +136,17 @@ After running `node seed.js`, you can log in with any of these accounts (passwor
 
 ## Screenshots
 
-> Run the app and log in to explore the feed, profiles, and photo posts.
+### Auth Modal (Login/Register)
+![Auth Modal](public/screenshots/auth.png)
+
+### Main Feed (Logged In)
+![Main Feed](public/screenshots/feed.png)
+
+### Explore Feed
+![Explore Feed](public/screenshots/explore.png)
+
+### User Profile Page
+![User Profile](public/screenshots/profile.png)
 
 ---
 
