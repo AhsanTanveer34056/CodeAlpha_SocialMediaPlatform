@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SocialHub</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <!-- Auth Modal -->
+  <div id="authModal" class="modal-overlay active">
+    <div class="modal">
+      <div class="modal-tabs">
+        <button class="tab-btn active" id="loginTab" onclick="showTab('login')">Login</button>
+        <button class="tab-btn" id="registerTab" onclick="showTab('register')">Register</button>
+      </div>
+
+      <form id="loginForm" class="auth-form">
+        <h2>Welcome back</h2>
+        <div class="form-group">
+          <input type="email" id="loginEmail" placeholder="Email" required />
+        </div>
+        <div class="form-group">
+          <input type="password" id="loginPassword" placeholder="Password" required />
+        </div>
+        <p id="loginError" class="error-msg"></p>
+        <button type="submit" class="btn btn-primary full-width">Login</button>
+      </form>
+
+      <form id="registerForm" class="auth-form hidden">
+        <h2>Join SocialHub</h2>
+        <div class="form-group">
+          <input type="text" id="regUsername" placeholder="Username" required />
+        </div>
+        <div class="form-group">
+          <input type="email" id="regEmail" placeholder="Email" required />
+        </div>
+        <div class="form-group">
+          <input type="password" id="regPassword" placeholder="Password (min 6 chars)" required />
+        </div>
+        <p id="registerError" class="error-msg"></p>
+        <button type="submit" class="btn btn-primary full-width">Create Account</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- App Shell -->
+  <div id="app" class="hidden">
+    <nav class="navbar">
+      <a href="#" class="logo" onclick="showFeed()">SocialHub</a>
+      <div class="nav-links">
+        <button class="nav-btn active" id="navFeed" onclick="showFeed()">Feed</button>
+        <button class="nav-btn" id="navExplore" onclick="showExplore()">Explore</button>
+        <button class="nav-btn" id="navProfile" onclick="showMyProfile()">Profile</button>
+        <button class="nav-btn" onclick="logout()">Logout</button>
+      </div>
+    </nav>
+
+    <main class="main-content">
+      <!-- Feed View -->
+      <div id="feedView" class="view">
+        <div class="feed-layout">
+          <div class="feed-main">
+            <div class="post-composer card">
+              <textarea id="postContent" placeholder="What's on your mind?" rows="3"></textarea>
+              <div id="imagePreviewWrap" class="image-preview-wrap hidden">
+                <img id="imagePreview" src="" alt="preview" />
+                <button class="remove-image-btn" onclick="removeImage()" title="Remove">&#10005;</button>
+              </div>
+              <div class="composer-footer">
+                <div class="composer-left">
+                  <label class="btn btn-outline btn-sm image-upload-label" title="Add photo">
+                    &#128247; Photo
+                    <input type="file" id="imageInput" accept="image/*" onchange="previewImage(this)" hidden />
+                  </label>
+                  <span id="charCount">280</span>
+                </div>
+                <button class="btn btn-primary" onclick="createPost()">Post</button>
+              </div>
+            </div>
+            <div id="feedPosts" class="posts-list"></div>
+          </div>
+          <div class="feed-sidebar">
+            <div class="card sidebar-card" id="profileSidebar"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Explore View -->
+      <div id="exploreView" class="view hidden">
+        <div class="explore-header card">
+          <h2>Explore</h2>
+          <p>Discover posts from everyone</p>
+        </div>
+        <div id="explorePosts" class="posts-list"></div>
+      </div>
+
+      <!-- Profile View -->
+      <div id="profileView" class="view hidden">
+        <div id="profileContent"></div>
+      </div>
+    </main>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>
